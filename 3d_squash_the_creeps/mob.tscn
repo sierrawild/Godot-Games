@@ -7,7 +7,6 @@
 size = Vector3(1.4509277, 0.95874023, 2.0614014)
 
 [node name="Mob" type="CharacterBody3D" unique_id=949195097 groups=["mob"]]
-collision_layer = 2
 collision_mask = 0
 script = ExtResource("1_nokgg")
 
@@ -21,6 +20,7 @@ shape = SubResource("BoxShape3D_ubaqv")
 
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=527371475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.370636, 0.24316406)
+layers = 0
 aabb = AABB(-1.2606285, -0.76166844, -1.7729658, 2.521257, 1.5233369, 3.5459316)
 
 [connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_visible_on_screen_notifier_3d_screen_exited"]

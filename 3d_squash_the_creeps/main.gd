@@ -7,6 +7,9 @@ func _on_mob_timer_timeout() -> void:
 	var mob_spawn_location = get_node("SpawnPath/SpawnLocation")
 	mob_spawn_location.progress_ratio = randf()
 	
+	# connect the mob to the score label
+	mob.squashed.connect($UserInterface/ScoreLabel._on_mob_squashed.bind())
+	
 	var player_position = $Player.position
 	mob.initialize(mob_spawn_location.position, player_position)
 	
