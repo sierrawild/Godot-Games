@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://djop8ygwqs1be"]
+
+[ext_resource type="Texture2D" uid="uid://b1xpn5bh8rmj0" path="res://assets/sprites/animals/Round/buffalo.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://dapjcsstbkphi" path="res://sprite_2d.gd" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://nl71kkca8rqt" path="res://food.tscn" id="3_h2yge"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
+size = Vector2(136, 141)
+
+[node name="main" type="Node2D" unique_id=600987659]
+
+[node name="food" parent="." unique_id=836745606 instance=ExtResource("3_h2yge")]
+position = Vector2(108, 118)
+
+[node name="Player" type="Sprite2D" parent="." unique_id=1040241121]
+position = Vector2(607, 291)
+texture = ExtResource("1_0xm2m")
+script = ExtResource("2_0xm2m")
+
+[node name="Area2D" type="Area2D" parent="Player" unique_id=568859283]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=2129335448]
+position = Vector2(0, -6.5)
+shape = SubResource("RectangleShape2D_h2yge")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257774984]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1566443521]
+offset_left = 1013.0
+offset_top = 28.0
+offset_right = 1114.0
+offset_bottom = 65.0
+theme_override_font_sizes/font_size = 27
+text = "Score: 0"
+
+[connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
