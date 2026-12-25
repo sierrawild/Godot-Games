@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://nl71kkca8rqt"]
 
-[ext_resource type="Texture2D" uid="uid://bed0nwhpnsdg7" path="res://assets/sprites/food/banana.png" id="1_8txok"]
+[ext_resource type="Script" uid="uid://bcmqumjqchha8" path="res://food_script.gd" id="1_pohk7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2yge"]
 radius = 50.01
 
 [node name="food" type="Area2D" unique_id=1702374520]
+script = ExtResource("1_pohk7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=37544021]
 scale = Vector2(0.15, 0.15)
-texture = ExtResource("1_8txok")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=585136315]
 position = Vector2(7, 5)

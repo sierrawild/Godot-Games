@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://djop8ygwqs1be"]
 
 [ext_resource type="Texture2D" uid="uid://b1xpn5bh8rmj0" path="res://assets/sprites/animals/Round/buffalo.png" id="1_0xm2m"]
-[ext_resource type="Script" uid="uid://dapjcsstbkphi" path="res://sprite_2d.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dapjcsstbkphi" path="res://player_script.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://nl71kkca8rqt" path="res://food.tscn" id="3_h2yge"]
+[ext_resource type="AudioStream" uid="uid://c8bee0g8tf8k2" path="res://assets/sounds/pop1.wav" id="4_1bvp3"]
+[ext_resource type="AudioStream" uid="uid://dcw6fv064fqrr" path="res://assets/sounds/Pop 2.wav" id="5_7mycd"]
+[ext_resource type="AudioStream" uid="uid://b5m5avj4fb0xe" path="res://assets/sounds/Pop 3.wav" id="5_lquwl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
 radius = 55.002274
@@ -22,6 +25,17 @@ script = ExtResource("2_0xm2m")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=2129335448]
 position = Vector2(0, -6.5)
 shape = SubResource("CircleShape2D_dqajr")
+
+[node name="Pop Sounds" type="Node" parent="Player" unique_id=354902426]
+
+[node name="pop1" type="AudioStreamPlayer" parent="Player/Pop Sounds" unique_id=494624772]
+stream = ExtResource("4_1bvp3")
+
+[node name="pop2" type="AudioStreamPlayer" parent="Player/Pop Sounds" unique_id=653283272]
+stream = ExtResource("5_7mycd")
+
+[node name="pop3" type="AudioStreamPlayer" parent="Player/Pop Sounds" unique_id=875344774]
+stream = ExtResource("5_lquwl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257774984]
 
