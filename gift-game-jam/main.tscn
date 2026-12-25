@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://dapjcsstbkphi" path="res://sprite_2d.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://nl71kkca8rqt" path="res://food.tscn" id="3_h2yge"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
-size = Vector2(136, 141)
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
+radius = 55.002274
 
 [node name="main" type="Node2D" unique_id=600987659]
 
@@ -21,7 +21,7 @@ script = ExtResource("2_0xm2m")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player/Area2D" unique_id=2129335448]
 position = Vector2(0, -6.5)
-shape = SubResource("RectangleShape2D_h2yge")
+shape = SubResource("CircleShape2D_dqajr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257774984]
 

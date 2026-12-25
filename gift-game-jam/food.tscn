@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bed0nwhpnsdg7" path="res://assets/sprites/food/banana.png" id="1_8txok"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_h2yge"]
-radius = 66.0
+radius = 50.01
 
 [node name="food" type="Area2D" unique_id=1702374520]
 
