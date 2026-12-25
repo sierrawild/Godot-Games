@@ -15,6 +15,9 @@ radius = 55.002274
 [node name="food" parent="." unique_id=836745606 instance=ExtResource("3_h2yge")]
 position = Vector2(108, 118)
 
+[node name="food2" parent="." unique_id=1702374520 instance=ExtResource("3_h2yge")]
+position = Vector2(1021, 132)
+
 [node name="Player" type="Sprite2D" parent="." unique_id=1040241121]
 position = Vector2(607, 291)
 texture = ExtResource("1_0xm2m")
