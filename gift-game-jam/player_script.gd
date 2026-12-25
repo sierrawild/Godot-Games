@@ -28,12 +28,28 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	# food position borders
 	var screen_size = get_viewport_rect().size
 	var sprite = area.get_node('Sprite2D')
-	var half_size = sprite.get_rect().size * sprite.scale / 2
+	var sprite_size = sprite.get_rect().size
+	var sprite_half_size = sprite.get_rect().size * sprite.scale / 2
+	
+	## spawning new fruit
 	var minimum_distance = 150
-	
-	var new_psosition = calculate_random_pos(screen_size, half_size)
+	var valid_pos = false
+	var new_psosition
+	for try in range(50):
+		new_psosition = calculate_random_pos(screen_size, sprite_half_size)
+		# check if it's not to close to the player
+		if new_psosition.distance_to(position) < minimum_distance:
+			continue
+		valid_pos = true
 		
-	while new_psosition.distance_to(position) < minimum_distance:
-		new_psosition = calculate_random_pos(screen_size, half_size)
-	
+		# check if it's not to close to other fruit
+		for fruit in get_tree().get_nodes_in_group("fruits_g"):
+			if fruit == area:
+				continue
+			if new_psosition.distance_to(fruit.position) < minimum_distance:
+				valid_pos = false
+				break
+		if valid_pos:
+			break
+			
 	area.position = new_psosition
