@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djop8ygwqs1be"]
 
 [ext_resource type="Texture2D" uid="uid://b1xpn5bh8rmj0" path="res://assets/sprites/animals/Round/buffalo.png" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://cylxqc84o73bw" path="res://background.gd" id="1_272bh"]
 [ext_resource type="Script" uid="uid://dapjcsstbkphi" path="res://player_script.gd" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://nl71kkca8rqt" path="res://food.tscn" id="3_h2yge"]
 [ext_resource type="AudioStream" uid="uid://c8bee0g8tf8k2" path="res://assets/sounds/pop1.wav" id="4_1bvp3"]
@@ -11,6 +12,9 @@
 radius = 55.002274
 
 [node name="main" type="Node2D" unique_id=600987659]
+
+[node name="background" type="Node2D" parent="." unique_id=1161011242]
+script = ExtResource("1_272bh")
 
 [node name="food" parent="." unique_id=836745606 groups=["fruits_g"] instance=ExtResource("3_h2yge")]
 position = Vector2(108, 118)
