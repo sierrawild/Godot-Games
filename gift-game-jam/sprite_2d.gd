@@ -4,7 +4,9 @@ extends Sprite2D
 var score: int = 0
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
 
-
+func calculate_random_pos(screen_size: Vector2, half_size: Vector2) -> Vector2:
+	return Vector2(randf_range(half_size.x, screen_size.x - half_size.x),
+					randf_range(half_size.y, screen_size.y - half_size.y))
 
 
 # Called when the node enters the scene tree for the first time.
@@ -24,8 +26,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	var screen_size = get_viewport_rect().size
 	var sprite = area.get_node('Sprite2D')
 	var half_size = sprite.get_rect().size * sprite.scale / 2
+	var minimum_distance = 100
 	
-	area.position = Vector2(
-		randf_range(half_size.x, screen_size.x - half_size.x),
-		randf_range(half_size.y, screen_size.y - half_size.y)
-	)
+	var new_psosition = calculate_random_pos(screen_size, half_size)
+		
+	while new_psosition.distance_to(position) < minimum_distance:
+		new_psosition = calculate_random_pos(screen_size, half_size)
+	
+	area.position = new_psosition
