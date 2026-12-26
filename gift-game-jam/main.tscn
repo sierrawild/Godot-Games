@@ -7,11 +7,33 @@
 [ext_resource type="AudioStream" uid="uid://c8bee0g8tf8k2" path="res://assets/sounds/pop1.wav" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://dcw6fv064fqrr" path="res://assets/sounds/Pop 2.wav" id="5_7mycd"]
 [ext_resource type="AudioStream" uid="uid://b5m5avj4fb0xe" path="res://assets/sounds/Pop 3.wav" id="5_lquwl"]
+[ext_resource type="FontFile" uid="uid://bx7omubic6twq" path="res://assets/Minecraft.ttf" id="8_kek77"]
+[ext_resource type="FontFile" uid="uid://gf6t8yk6ah4f" path="res://assets/Tokyo Matcha.ttf" id="9_4c57u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
 radius = 55.002274
 
 [node name="main" type="Node2D" unique_id=600987659]
+
+[node name="congrats" type="Label" parent="." unique_id=1813908001]
+z_index = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 218.5
+offset_top = 240.5
+offset_right = 933.5
+offset_bottom = 407.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("9_4c57u")
+theme_override_font_sizes/font_size = 70
+text = "Congratulations"
+horizontal_alignment = 1
 
 [node name="background" type="Node2D" parent="." unique_id=1161011242]
 script = ExtResource("1_272bh")
@@ -26,6 +48,7 @@ position = Vector2(1021, 132)
 position = Vector2(581, 547)
 
 [node name="Player" type="Sprite2D" parent="." unique_id=1040241121]
+z_index = 10
 position = Vector2(607, 291)
 texture = ExtResource("1_0xm2m")
 script = ExtResource("2_0xm2m")
@@ -54,16 +77,8 @@ offset_left = 1013.0
 offset_top = 28.0
 offset_right = 1114.0
 offset_bottom = 65.0
+theme_override_fonts/font = ExtResource("8_kek77")
 theme_override_font_sizes/font_size = 27
 text = "Score: 0"
-
-[node name="congrats" type="Label" parent="CanvasLayer" unique_id=1813908001]
-offset_left = 343.0
-offset_top = 215.0
-offset_right = 848.0
-offset_bottom = 382.0
-theme_override_font_sizes/font_size = 70
-text = "Congratulations"
-horizontal_alignment = 1
 
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]

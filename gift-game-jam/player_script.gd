@@ -4,7 +4,8 @@ var score: int = 0
 var has_won: bool = false
 # Labels
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
-@onready var congrats = $"../CanvasLayer/congrats"
+#@onready var congrats = $"../CanvasLayer/congrats"
+@onready var congrats = $"../congrats"
 
 # sound
 @onready var pop_sounds = $"Pop Sounds".get_children()
@@ -37,7 +38,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if has_won:
 		return
 	score += 1
-	win(2, score)
+	win(3, score)
 	
 	area.choose_fruit()
 	pop_sounds.pick_random().play()
