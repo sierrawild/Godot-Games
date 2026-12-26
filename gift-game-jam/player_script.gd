@@ -1,8 +1,11 @@
 extends Sprite2D
 
-# score
 var score: int = 0
+var has_won: bool = false
+# Labels
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
+@onready var congrats = $"../CanvasLayer/congrats"
+
 # sound
 @onready var pop_sounds = $"Pop Sounds".get_children()
 
@@ -10,10 +13,20 @@ var score: int = 0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	score_label.text = "Score: " + str(score)
+	
+	# make sure congrats is not visible
+	congrats.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	#if has_won:
+	#	return
 	position = get_global_mouse_position()
+	
+func win(wining_score, curent_score):
+	if curent_score >= wining_score:
+		has_won = true
+		congrats.visible = true
 
 # Fruit behaviour
 func calculate_random_pos(screen_size: Vector2, half_size: Vector2) -> Vector2:
@@ -21,7 +34,11 @@ func calculate_random_pos(screen_size: Vector2, half_size: Vector2) -> Vector2:
 	randf_range(half_size.y, screen_size.y - half_size.y))
 					
 func _on_area_2d_area_entered(area: Area2D) -> void:
+	if has_won:
+		return
 	score += 1
+	win(2, score)
+	
 	area.choose_fruit()
 	pop_sounds.pick_random().play()
 	score_label.text = "Score: " + str(score)

@@ -57,4 +57,13 @@ offset_bottom = 65.0
 theme_override_font_sizes/font_size = 27
 text = "Score: 0"
 
+[node name="congrats" type="Label" parent="CanvasLayer" unique_id=1813908001]
+offset_left = 343.0
+offset_top = 215.0
+offset_right = 848.0
+offset_bottom = 382.0
+theme_override_font_sizes/font_size = 70
+text = "Congratulations"
+horizontal_alignment = 1
+
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]
