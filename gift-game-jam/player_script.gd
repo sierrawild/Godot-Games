@@ -60,6 +60,17 @@ func _input(event: InputEvent) -> void:
 
 func win(wining_score, curent_score):
 	if curent_score >= wining_score:
+		# particle placement
+		var screen_size = get_viewport_rect().size
+		$"../confetti/Confetti".position.x = screen_size.x * 0.5
+		$"../confetti/Confetti".position.y = screen_size.y * 0.6
+		
+		$"../confetti/Confetti2".position.x = screen_size.x * 0.25
+		$"../confetti/Confetti2".position.y = screen_size.y * 0.8
+		
+		$"../confetti/Confetti3".position.x = screen_size.x * 0.75
+		$"../confetti/Confetti3".position.y = screen_size.y * 0.8
+		
 		has_won = true
 		congrats.visible = true
 		await get_tree().create_timer(0.5).timeout
