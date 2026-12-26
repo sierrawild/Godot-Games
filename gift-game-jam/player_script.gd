@@ -28,6 +28,17 @@ func win(wining_score, curent_score):
 	if curent_score >= wining_score:
 		has_won = true
 		congrats.visible = true
+		await get_tree().create_timer(0.5).timeout
+		$congrats2.play()
+		await get_tree().create_timer(3.0).timeout
+		reset_game()
+		
+func reset_game():
+	score = 0
+	has_won = false
+	congrats.visible = false
+	score_label.text = "Score: " + str(score)
+	
 
 # Fruit behaviour
 func calculate_random_pos(screen_size: Vector2, half_size: Vector2) -> Vector2:
