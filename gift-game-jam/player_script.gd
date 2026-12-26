@@ -4,13 +4,16 @@ var score: int = 0
 var has_won: bool = false
 # Labels
 @onready var score_label = $"../CanvasLayer/ScoreLabel"
-#@onready var congrats = $"../CanvasLayer/congrats"
 @onready var congrats = $"../congrats"
 
-var counting_sounds = []
-
 # sound
+var counting_sounds = []
 @onready var pop_sounds = $"Pop Sounds".get_children()
+
+# player textures
+var player_texture = []
+var player_index = 0
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -25,13 +28,36 @@ func _ready() -> void:
 	for n in range (1,11):
 		var file_path = number_folder.path_join(str(n) + ".ogg")
 		counting_sounds.append(load(file_path))
+		
+	# loading player textures
+	var round_path = "res://assets/sprites/animals/Round/"
+	var square_path = "res://assets/sprites/animals/Square/"
+	var filenames = ResourceLoader.list_directory(round_path)
+	filenames.sort()
+	for i in filenames:
+		player_texture.append(load(round_path.path_join(i)))
+		player_texture.append(load(square_path.path_join(i)))
+	player_index = randi_range(0, player_texture.size()-1)
+	$".".texture = player_texture[player_index]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#if has_won:
 	#	return
 	position = get_global_mouse_position()
-	
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			#player_index = (player_index + 1) % player_texture.size() # old version
+			player_index = posmod(player_index + 1, player_texture.size())
+			$new_character.play()
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			#player_index = (player_index - 1) % player_texture.size() # old version
+			player_index = posmod(player_index - 1, player_texture.size())
+			$new_character.play()
+		$".".texture = player_texture[player_index]
+
 func win(wining_score, curent_score):
 	if curent_score >= wining_score:
 		has_won = true

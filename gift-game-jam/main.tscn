@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://gf6t8yk6ah4f" path="res://assets/Tokyo Matcha.ttf" id="9_4c57u"]
 [ext_resource type="AudioStream" uid="uid://bptoqvdgqcba4" path="res://assets/sounds/congratulations.ogg" id="9_efxa6"]
 [ext_resource type="AudioStream" uid="uid://cj6dgg4cu8c2u" path="res://assets/sounds/new_game.wav" id="10_efxa6"]
+[ext_resource type="AudioStream" uid="uid://blqxnsa5rb1n3" path="res://assets/sounds/blip.wav" id="12_dg77c"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
 radius = 55.002274
@@ -108,6 +109,9 @@ stream = ExtResource("9_efxa6")
 
 [node name="new_game" type="AudioStreamPlayer" parent="Player" unique_id=1652019202]
 stream = ExtResource("10_efxa6")
+
+[node name="new_character" type="AudioStreamPlayer" parent="Player" unique_id=470319200]
+stream = ExtResource("12_dg77c")
 
 [node name="counting" type="AudioStreamPlayer" parent="Player" unique_id=864947131]
 
