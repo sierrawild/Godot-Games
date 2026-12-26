@@ -14,6 +14,11 @@ var counting_sounds = []
 var player_texture = []
 var player_index = 0
 
+# start scree
+var game_started = false
+@onready var start_label = $"../CanvasLayer/click"
+@onready var overlay = $"../CanvasLayer/overlay"
+@onready var overlay2 = $"../overlay2"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -48,6 +53,11 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT or event.button_index == MOUSE_BUTTON_RIGHT and game_started == false:
+			game_started = true
+			start_label.visible = false
+			overlay.visible = false
+			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			#player_index = (player_index + 1) % player_texture.size() # old version
 			player_index = posmod(player_index + 1, player_texture.size())
@@ -73,6 +83,9 @@ func win(wining_score, curent_score):
 		
 		has_won = true
 		congrats.visible = true
+		overlay2.visible = true
+		overlay2.size = screen_size
+		overlay2.position = Vector2.ZERO
 		await get_tree().create_timer(0.5).timeout
 		$congrats.play()
 		$"../confetti/Confetti".emitting = true
@@ -87,6 +100,7 @@ func reset_game():
 	congrats.visible = false
 	score_label.text = "Score: " + str(score)
 	$new_game.play()
+	overlay2.visible = false
 	
 
 # Fruit behaviour
@@ -95,7 +109,7 @@ func calculate_random_pos(screen_size: Vector2, half_size: Vector2) -> Vector2:
 	randf_range(half_size.y, screen_size.y - half_size.y))
 					
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if has_won:
+	if has_won or game_started == false:
 		return
 	score += 1
 	# play sound
@@ -110,7 +124,6 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	# food position borders
 	var screen_size = get_viewport_rect().size
 	var sprite = area.get_node('Sprite2D')
-	var sprite_size = sprite.get_rect().size
 	var sprite_half_size = sprite.get_rect().size * sprite.scale / 2
 	
 	## spawning new fruit
