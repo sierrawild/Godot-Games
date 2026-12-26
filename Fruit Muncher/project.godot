@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Gift game jam"
+config/name="Fruit Muncher"
 run/main_scene="uid://djop8ygwqs1be"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
