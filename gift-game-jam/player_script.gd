@@ -7,6 +7,8 @@ var has_won: bool = false
 #@onready var congrats = $"../CanvasLayer/congrats"
 @onready var congrats = $"../congrats"
 
+var counting_sounds = []
+
 # sound
 @onready var pop_sounds = $"Pop Sounds".get_children()
 
@@ -17,6 +19,12 @@ func _ready() -> void:
 	
 	# make sure congrats is not visible
 	congrats.visible = false
+	
+	# loading dounting sounds
+	var number_folder = "res://assets/sounds/counting/"
+	for n in range (1,11):
+		var file_path = number_folder.path_join(str(n) + ".ogg")
+		counting_sounds.append(load(file_path))
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -29,7 +37,7 @@ func win(wining_score, curent_score):
 		has_won = true
 		congrats.visible = true
 		await get_tree().create_timer(0.5).timeout
-		$congrats2.play()
+		$congrats.play()
 		await get_tree().create_timer(3.0).timeout
 		reset_game()
 		
@@ -38,6 +46,7 @@ func reset_game():
 	has_won = false
 	congrats.visible = false
 	score_label.text = "Score: " + str(score)
+	$new_game.play()
 	
 
 # Fruit behaviour
@@ -49,7 +58,11 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	if has_won:
 		return
 	score += 1
-	win(3, score)
+	# play sound
+	$counting.stream = counting_sounds[score - 1]
+	$counting.play()
+	
+	win(10, score)
 	
 	area.choose_fruit()
 	pop_sounds.pick_random().play()
