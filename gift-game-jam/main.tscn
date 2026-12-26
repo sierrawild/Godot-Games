@@ -15,7 +15,38 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
 radius = 55.002274
 
+[sub_resource type="Gradient" id="Gradient_efxa6"]
+offsets = PackedFloat32Array(0, 0.42687747, 1)
+colors = PackedColorArray(1, 0.52924097, 0.93354046, 1, 1, 0.8458018, 0.37484574, 1, 9.048581e-06, 0.9833681, 0.92080206, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dg77c"]
+gradient = SubResource("Gradient_efxa6")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_efxa6"]
+lifetime_randomness = 0.2
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, 200, 0)
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 200.0
+initial_velocity_max = 600.0
+gravity = Vector3(0, 300, 0)
+scale_min = 8.0
+scale_max = 12.0
+color_initial_ramp = SubResource("GradientTexture1D_dg77c")
+
 [node name="main" type="Node2D" unique_id=600987659]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257774984]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1566443521]
+offset_left = 982.0
+offset_top = 28.0
+offset_right = 1121.0
+offset_bottom = 85.0
+theme_override_fonts/font = ExtResource("8_kek77")
+theme_override_font_sizes/font_size = 34
+text = "Score: 0"
 
 [node name="congrats" type="Label" parent="." unique_id=1813908001]
 z_index = 1
@@ -50,7 +81,7 @@ position = Vector2(1021, 132)
 position = Vector2(581, 547)
 
 [node name="Player" type="Sprite2D" parent="." unique_id=1040241121]
-z_index = 10
+z_index = 5
 position = Vector2(607, 291)
 texture = ExtResource("1_0xm2m")
 script = ExtResource("2_0xm2m")
@@ -80,15 +111,39 @@ stream = ExtResource("10_efxa6")
 
 [node name="counting" type="AudioStreamPlayer" parent="Player" unique_id=864947131]
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=257774984]
+[node name="confetti" type="Node" parent="." unique_id=1921548359]
 
-[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1566443521]
-offset_left = 1013.0
-offset_top = 28.0
-offset_right = 1114.0
-offset_bottom = 65.0
-theme_override_fonts/font = ExtResource("8_kek77")
-theme_override_font_sizes/font_size = 27
-text = "Score: 0"
+[node name="Confetti" type="GPUParticles2D" parent="confetti" unique_id=1110004659]
+z_index = 6
+position = Vector2(607, 300)
+emitting = false
+amount = 200
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.1
+process_material = SubResource("ParticleProcessMaterial_efxa6")
+
+[node name="Confetti2" type="GPUParticles2D" parent="confetti" unique_id=1350696858]
+z_index = 6
+position = Vector2(200, 500)
+emitting = false
+amount = 100
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.1
+process_material = SubResource("ParticleProcessMaterial_efxa6")
+
+[node name="Confetti3" type="GPUParticles2D" parent="confetti" unique_id=1856457254]
+z_index = 6
+position = Vector2(800, 500)
+emitting = false
+amount = 100
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+randomness = 0.1
+process_material = SubResource("ParticleProcessMaterial_efxa6")
 
 [connection signal="area_entered" from="Player/Area2D" to="Player" method="_on_area_2d_area_entered"]

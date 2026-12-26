@@ -38,6 +38,9 @@ func win(wining_score, curent_score):
 		congrats.visible = true
 		await get_tree().create_timer(0.5).timeout
 		$congrats.play()
+		$"../confetti/Confetti".emitting = true
+		$"../confetti/Confetti2".emitting = true
+		$"../confetti/Confetti3".emitting = true
 		await get_tree().create_timer(3.0).timeout
 		reset_game()
 		
