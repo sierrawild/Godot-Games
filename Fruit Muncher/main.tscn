@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bptoqvdgqcba4" path="res://assets/sounds/congratulations.ogg" id="9_efxa6"]
 [ext_resource type="AudioStream" uid="uid://cj6dgg4cu8c2u" path="res://assets/sounds/new_game.wav" id="10_efxa6"]
 [ext_resource type="AudioStream" uid="uid://blqxnsa5rb1n3" path="res://assets/sounds/blip.wav" id="12_dg77c"]
+[ext_resource type="AudioStream" uid="uid://cswt5s6csjejx" path="res://assets/sounds/Fruit Muncher music.ogg" id="13_ycdy4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqajr"]
 radius = 55.002274
@@ -154,6 +155,11 @@ stream = ExtResource("10_efxa6")
 stream = ExtResource("12_dg77c")
 
 [node name="counting" type="AudioStreamPlayer" parent="Player" unique_id=864947131]
+
+[node name="music" type="AudioStreamPlayer" parent="Player" unique_id=1495974267]
+stream = ExtResource("13_ycdy4")
+volume_db = -18.0
+parameters/looping = true
 
 [node name="confetti" type="Node" parent="." unique_id=1921548359]
 

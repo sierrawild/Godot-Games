@@ -57,6 +57,7 @@ func _input(event: InputEvent) -> void:
 			game_started = true
 			start_label.visible = false
 			overlay.visible = false
+			$music.play()
 			return
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			#player_index = (player_index + 1) % player_texture.size() # old version
