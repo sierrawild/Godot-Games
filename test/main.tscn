@@ -1,50 +1,18 @@
 [gd_scene format=3 uid="uid://bdyigy4fvbvtr"]
 
-[ext_resource type="Script" uid="uid://begh02dynrwxw" path="res://character_body_2d.gd" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://begh02dynrwxw" path="res://player_sript.gd" id="1_0xm2m"]
 [ext_resource type="Texture2D" uid="uid://d257ffddlidy4" path="res://icon.svg" id="2_0xm2m"]
-
-[sub_resource type="GDScript" id="GDScript_h2yge"]
-script/source = "extends Node2D
-var width 
-var height 
-var lableSizeX
-var lableSizeY
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	width = get_viewport_rect().size.x
-	height = get_viewport_rect().size.y
-	
-	lableSizeX = $Label.size.x
-	lableSizeY = $Label.size.y
-	
-	print(\"Hello World!\")
-	$Label.text = \"Hello World!\"
-	$Label.position.x = (width- lableSizeX) /2
-	$Label.position.y = (height - lableSizeY) / 2
-	
-	$Label.modulate = Color.GREEN_YELLOW
-	
-func _input(event):
-	if event.is_action_pressed(\"my_action\"):
-		$Label.modulate = Color.ALICE_BLUE
-	if event.is_action_released(\"my_action\"):
-		$Label.modulate = Color.GREEN_YELLOW
-	
-	
-"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h2yge"]
 size = Vector2(126, 122)
 
 [node name="main" type="Node2D" unique_id=1489013854]
-script = SubResource("GDScript_h2yge")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1988749966]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1988749966]
 script = ExtResource("1_0xm2m")
 
-[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1091063218]
+[node name="Sprite2D" type="Sprite2D" parent="Player" unique_id=1091063218]
 texture = ExtResource("2_0xm2m")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1450665530]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1450665530]
 shape = SubResource("RectangleShape2D_h2yge")
